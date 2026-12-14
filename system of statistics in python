@@ -1,0 +1,57 @@
+// sistemaq de estatísticas em python 
+
+numeros = []
+quantidade = int(input('digite a quantidade números a serem analisados'))
+while quantidade< 0 or quantidade%1 != 0:
+    quantidade = int(input('digite a quantidade números inteira e positiva maior que zero'))
+for i in range(0,quantidade):
+     numero = int(input('digite um número'))   
+     numeros.append(numero)
+
+def calcularmedia(numeros):
+    media = 0
+    for numero in numeros:
+        media += numero
+    media = media/len(numeros)
+    return media 
+def calcularmediana(numeros):
+   lista = sorted(numeros)
+   if len(lista)%2 == 0:
+      mediana = float((lista[int(((len(lista)/2)))]  
+               +lista[int((len(lista)/2))-1])/2)
+   else:
+      mediana = float(lista[int((len(lista)-1))/2])
+   return mediana  
+def calcularmoda(numeros):
+    moda = 0
+    maisrepetido = 0
+    repeticoes = []
+    for v in range(len(numeros)):
+          repeticoes.append(0)          
+    for x in range(len(numeros)):
+       for y in range(len(numeros)):
+          if numeros[x] == numeros[y]:
+            repeticoes[x]+= 1
+    for i in range(len(repeticoes)):
+        if repeticoes[i] > maisrepetido:
+             maisrepetido = repeticoes[i]
+             moda = numeros[i]
+    return moda         
+def calculardesviomedio(numeros):
+    desvios = []
+    for i in range(0,len(numeros)):
+        desvios.append(abs(numeros[i] - calcularmedia(numeros)))
+    return calcularmedia(desvios)    
+def calcularvariancia(numeros):
+    variancias = []
+    for i in range(0,len(numeros)):
+        variancias.append((abs(calcularmedia(numeros) - numeros[i]))**2)
+    return calcularmedia(variancias)  
+def desviopadrao(numeros):
+    return (calcularvariancia(numeros))**(1/2)    
+print(calcularmedia(numeros))
+print(calcularmediana(numeros))
+print(calcularmoda(numeros))
+print(calculardesviomedio(numeros))
+print(calcularvariancia(numeros))
+print(desviopadrao(numeros))
